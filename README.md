@@ -23,4 +23,7 @@ yolon-pose - keypoint detector which detects only if it detects a person
 to perform inferences, we aren't using a model to find relationships on the key points because
 we don't have access to the facts that led to them, here we calculate those facts then perform inferencing
 
+Link to some ultralytics info and ids of objects that can be detected by object detector:
+[
+](https://docs.ultralytics.com/datasets/detect/coco)
 
