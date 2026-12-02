@@ -1,0 +1,114 @@
+{
+    "rules": [
+        {
+            "id": "R1",
+            "priority": 10,
+            "if": [
+                {"fact": "human_present"},
+                {"fact": "arm_displacement_high"}
+            ],
+            "then": {"fact": "arm_moving"}
+        },
+        {
+            "id": "R2",
+            "priority": 38,
+            "stop": true,
+            "if": [
+                {"fact": "human_present"},
+                {"not": {"fact": "arm_moving"}},
+                {"not": {"fact": "holding_something"}},
+                {"fact": "hips_stationary_5s"}
+            ],
+            "then": {"fact": "activity_stationary"}
+        },
+        {
+            "id": "R3",
+            "priority": 20,
+            "if": [
+                {"fact": "human_present"}
+            ],
+            "then": {"fact": "hand_region_active"}
+        },
+        {
+            "id": "R4",
+            "priority": 30,
+            "if": [
+                {"fact": "hand_region_active"},
+                {"fact": "hand_overlaps_object", "args": ["?x"]},
+                {"fact": "object_confirmed", "args": ["?x"]}
+            ],
+            "then": {"fact": "holding_object", "args": ["?x"]}
+        },
+        {
+            "id": "R4b",
+            "priority": 35,
+            "if": [
+                {"fact": "holding_object", "args": ["?x"]}
+            ],
+            "then": {"fact": "holding_something"}
+        },
+        {
+            "id": "R5",
+            "priority": 40,
+            "if": [
+                {"fact": "arm_moving"},
+                {"fact": "hand_region_empty"},
+                {"fact": "wrist_above_shoulder"}
+            ],
+            "then": {"fact": "activity_waving"}
+        },
+        {
+            "id": "R6",
+            "priority": 50,
+            "if": [
+                {"fact": "holding_object", "args": ["cell phone"]},
+                {"fact": "wrist_near_head"}
+            ],
+            "then": {"fact": "activity_talking_on_phone"}
+        },
+        {
+            "id": "R7",
+            "priority": 50,
+            "if": [
+                {"fact": "holding_object", "args": ["cell phone"]},
+                {"fact": "wrist_in_front_of_chest"}
+            ],
+            "then": {"fact": "activity_using_phone"}
+        },
+        {
+            "id": "R8",
+            "priority": 50,
+            "if": [
+                {"fact": "holding_object", "args": ["?x"], "in": ["cup", "bottle"]},
+                {"fact": "wrist_toward_face"}
+            ],
+            "then": {"fact": "activity_drinking"}
+        },
+        {
+            "id": "R9",
+            "priority": 50,
+            "if": [
+                {"fact": "holding_object", "args": ["book"]}
+            ],
+            "then": {"fact": "activity_reading"}
+        },
+        {
+            "id": "R10",
+            "priority": 60,
+            "if": [
+                {"fact": "holding_object", "args": ["?x"]},
+                {"fact": "hips_moving"}
+            ],
+            "then": {"fact": "activity_carrying", "args": ["?x"]}
+        },
+        {
+            "id": "R11",
+            "priority": 100,
+            "if": [
+                {"fact": "human_present"},
+                {"absent_prefix": "activity"}
+            ],
+            "then": {"fact": "activity_unknown"}
+        }
+    ]
+}

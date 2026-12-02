@@ -1,0 +1,7 @@
+# CPU torch: pip install torch torchvision --index-url https://download.pytorch.org/whl/cpu
+torch
+torchvision
+ultralytics
+opencv-python          # use opencv-python-headless on a server with no display
+numpy
+pytest                 # tests only
